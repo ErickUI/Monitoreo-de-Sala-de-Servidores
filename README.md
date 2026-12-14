@@ -13,7 +13,6 @@ Sistema de monitoreo ambiental que mide temperatura, humedad e iluminación con 
 7. [Pruebas](#7-pruebas)
 8. [Fallas comunes y resolución](#8-fallas-comunes-y-resolución)
 9. [Seguridad y manejo de credenciales](#9-seguridad-y-manejo-de-credenciales)
-10. [Limitaciones](#10-limitaciones)
 
 ---
 
@@ -399,18 +398,4 @@ Indicadores del dashboard:
 - Este repositorio no contiene tokens, contraseñas ni archivos `.env`; el `.gitignore` los excluye.
 - Node-RED almacena las credenciales por separado en `flows_cred.json`, archivo excluido del repositorio.
 - Cada token tiene un único permiso: Node-RED escribe y Grafana solo lee.
-- La configuración corresponde a un entorno de pruebas: Mosquitto acepta conexiones sin usuario y los mensajes viajan sin cifrar. Un entorno de producción requiere usuario, contraseña y cifrado (TLS).
-
----
-
-## 10. Limitaciones
-
-| Limitación | Efecto |
-|---|---|
-| Broker público y Mosquitto sin autenticación ni TLS | Los mensajes viajan sin cifrar |
-| Publicación con QoS 0 y sesión limpia | Los mensajes perdidos durante un corte no se recuperan |
-| Sin almacenamiento intermedio ante la caída de InfluxDB | Las lecturas de ese lapso no se almacenan |
-| Reloj simulado de Wokwi | La latencia y el tiempo de detección incluyen el atraso del simulador |
-| Vigilancia solo de temperaturas altas | No existe alerta de temperatura baja |
-| Iluminación como porcentaje relativo | No corresponde a lux calibrados |
-| Alertas en InfluxDB, archivo y MQTT | No hay notificaciones por correo ni mensajería |
+- La configuración corresponde a un entorno de pruebas: Mosquitto acepta conexiones sin usuario y los mensajes viajan sin cifrar. Un entorno de producción requiere usuario, contraseña y cifrado (TLS)
